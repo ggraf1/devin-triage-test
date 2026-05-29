@@ -1,11 +1,23 @@
+import json
 import os
+
+DEFAULT_CONFIG = {}
+
 
 def load_configuration():
     print("Initializing system components...")
-    # INTENTIONAL BUG: This file does not exist, causing a FileNotFoundError
-    with open('config.json', 'r') as file:
-        data = file.read()
+    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+    try:
+        with open(config_path, "r") as file:
+            data = json.load(file)
+    except FileNotFoundError:
+        print(f"Warning: {config_path} not found. Using default configuration.")
+        data = DEFAULT_CONFIG
+    except json.JSONDecodeError as e:
+        print(f"Warning: Failed to parse {config_path}: {e}. Using default configuration.")
+        data = DEFAULT_CONFIG
     return data
+
 
 if __name__ == "__main__":
     print("Starting production server application...")
