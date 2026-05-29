@@ -1,0 +1,13 @@
+import os
+
+def load_configuration():
+    print("Initializing system components...")
+    # INTENTIONAL BUG: This file does not exist, causing a FileNotFoundError
+    with open('config.json', 'r') as file:
+        data = file.read()
+    return data
+
+if __name__ == "__main__":
+    print("Starting production server application...")
+    config_data = load_configuration()
+    print("Server started successfully.")
